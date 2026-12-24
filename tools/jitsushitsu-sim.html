@@ -60,15 +60,15 @@
 <main>
   <h1>実質月額シミュレーター</h1>
   <p>光回線の料金は月額表示だけでは比べられません。このツールは、工事費・手数料・割引・解約時の費用まで入れた<strong>総支払額</strong>を出し、<strong>実質月額 ＝ 総支払額 ÷ 利用月数</strong>に直します。計算の考え方は<a href="../articles/jitsushitsu-getsugaku.html">こちらの記事</a>で解説しています。</p>
-  <p class="dateline">公開日：2026年11月9日｜最終更新日：2026年11月9日｜情報確認日：2026年11月9日（プリセット条件の確認日）</p>
+  <p class="dateline">公開日：2026年11月9日｜最終更新日：2026年12月24日｜情報確認日：2026年12月24日（プリセット条件の確認日）</p>
 
   <h2>プリセット（公式確認した条件）</h2>
-  <p>新規・派遣工事あり・1ギガファミリーの条件です（2026年11月9日確認）。数値は入力欄に反映されるので、そのまま計算できます。</p>
+  <p>新規・派遣工事あり・1ギガファミリーの条件です（2026年12月24日確認）。数値は入力欄に反映されるので、そのまま計算できます。</p>
   <p>
     <button type="button" class="calc" style="width:auto;padding:10px 16px;margin-top:0" onclick="preset('dti')">DTI光 ファミリー（新規）</button>
     <button type="button" class="calc" style="width:auto;padding:10px 16px;margin-top:0" onclick="preset('gmo')">GMOとくとくBB光 ファミリー（新規）</button>
   </p>
-  <p class="src">プリセットの根拠：DTI光 公式サイト・重要事項説明書、GMOとくとくBB光 公式サイト料金プランページ（いずれも2026年11月9日確認）。GMOとくとくBB光のキャッシュバックは申込経路で条件が変わるため、プリセットでは0円にしています。両社の総額比較は<a href="../articles/gmo-dti-hikaku.html">比較記事</a>にあります。</p>
+  <p class="src">プリセットの根拠：DTI光 公式サイト・重要事項説明書、GMOとくとくBB光 公式サイト料金プランページ（いずれも2026年12月24日確認）。</p>GMOとくとくBB光のキャッシュバックは申込経路で条件が変わるため、プリセットでは0円にしています。両社の総額比較は<a href="../articles/gmo-dti-hikaku.html">比較記事</a>にあります。</p>
 
   <label>月額料金（円）
     <input type="number" id="monthly" inputmode="numeric" placeholder="例：5280">
@@ -84,6 +84,12 @@
   </label>
   <label>工事費の割引が完了する月数（分割回数。割引がない・一括払いの場合は0）
     <input type="number" id="constMonths" inputmode="numeric" placeholder="例：24（DTI光）／36（GMOとくとくBB光）">
+  </label>
+  <label>工事費の初回分割額（円、任意：初回だけ分割額が違う場合のみ入力）
+    <input type="number" id="constFirst" inputmode="numeric" placeholder="例：990（GMOとくとくBB光・戸建て）">
+  </label>
+  <label>工事費の2回目以降の分割額（円／月、任意：初回分割額とセットで入力）
+    <input type="number" id="constRest" inputmode="numeric" placeholder="例：726（GMOとくとくBB光・戸建て）">
   </label>
   <label>月額割引の金額（円／月、任意）
     <input type="number" id="disc" inputmode="numeric" placeholder="例：440">
@@ -111,6 +117,7 @@
   <p>総支払額 ＝ 月額料金 × 利用月数 − 月額割引（割引月数まで）＋ 契約事務手数料 ＋ 工事費の実負担 ＋ 解約金 − キャッシュバック</p>
   <ul>
     <li>工事費は「分割払いと同額の月額割引で相殺される」形式を前提にしています。割引が完了する月数まで使えば実負担は0、途中で解約する場合は残り月数分が実負担（一括請求）として残ります。割引のない一括払いの工事費は、全額が実負担です。</li>
+    <li>初回の分割額が2回目以降と違う工事費（GMOとくとくBB光など）は、「初回分割額」と「2回目以降の分割額」を入力すると、実際の分割額で払い済み額を数えて残債を計算します。未入力の場合は、工事費総額を分割回数で均等に割ったものとして計算します。</li>
     <li>月額割引は、利用月数が割引月数より短い場合は、利用月数分だけ差し引きます。</li>
     <li>解約金は、入力した金額をそのまま総額に加えます。更新月に解約するなど解約金がかからない場合は0のままにしてください。</li>
     <li>キャッシュバックは、受け取り条件を満たせる場合だけ入力してください。申込経路や受取手続きの有無で変わります。</li>
@@ -131,11 +138,13 @@ function preset(kind){
   if(kind === 'dti'){
     setv('monthly', 5280); setv('months', 24); setv('fee', 3300);
     setv('constCost', 26400); setv('constMonths', 24);
+    setv('constFirst', ''); setv('constRest', '');
     setv('disc', 440); setv('discMonths', 12);
     setv('cashback', 0); setv('penalty', 0);
   } else if(kind === 'gmo'){
     setv('monthly', 5390); setv('months', 24); setv('fee', 3300);
     setv('constCost', 26400); setv('constMonths', 36);
+    setv('constFirst', 990); setv('constRest', 726);
     setv('disc', 0); setv('discMonths', 0);
     setv('cashback', 0); setv('penalty', 0);
   }
@@ -147,6 +156,8 @@ function calc(){
   var fee = num('fee');
   var constCost = num('constCost');
   var constMonths = num('constMonths');
+  var constFirst = num('constFirst');
+  var constRest = num('constRest');
   var disc = num('disc');
   var discMonths = num('discMonths');
   var cashback = num('cashback');
@@ -157,6 +168,11 @@ function calc(){
   var constNet;
   if(constMonths > 0){
     constNet = constCost * Math.max(0, constMonths - months) / constMonths;
+    if(constFirst > 0 && constRest > 0 && months < constMonths){
+      // 初回だけ分割額が違う場合は、実際の分割額で払い済み額を数えて残債を出す
+      var paidConst = constFirst + constRest * Math.max(0, months - 1);
+      constNet = Math.max(0, constCost - paidConst);
+    }
   } else {
     constNet = constCost;
   }
